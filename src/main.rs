@@ -7,5 +7,6 @@ mod lab04;
 mod lab05;
 mod lab06;
 mod lab07;
+mod lab08;
 
 fn main() {}
