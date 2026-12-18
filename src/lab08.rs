@@ -31,7 +31,7 @@ fn task1() {
 
 /// Task 2 — The syntax tree
 #[derive(Debug, Clone, PartialEq)]
-enum Expr {
+pub(crate) enum Expr {
     Num(f64),
     Add(Box<Expr>, Box<Expr>),
     Sub(Box<Expr>, Box<Expr>),
@@ -40,19 +40,19 @@ enum Expr {
 }
 
 impl Expr {
-    fn add(left: Expr, right: Expr) -> Expr {
+    pub(crate) fn add(left: Expr, right: Expr) -> Expr {
         Expr::Add(Box::new(left), Box::new(right))
     }
 
-    fn sub(left: Expr, right: Expr) -> Expr {
+    pub(crate) fn sub(left: Expr, right: Expr) -> Expr {
         Expr::Sub(Box::new(left), Box::new(right))
     }
 
-    fn mul(left: Expr, right: Expr) -> Expr {
+    pub(crate) fn mul(left: Expr, right: Expr) -> Expr {
         Expr::Mul(Box::new(left), Box::new(right))
     }
 
-    fn div(left: Expr, right: Expr) -> Expr {
+    pub(crate) fn div(left: Expr, right: Expr) -> Expr {
         Expr::Div(Box::new(left), Box::new(right))
     }
 }
@@ -67,7 +67,7 @@ fn task2() {
 
 /// Task 3 — The lexer
 #[derive(Debug, Clone, PartialEq)]
-enum Token {
+pub(crate) enum Token {
     Num(f64),
     Plus,
     Minus,
@@ -78,12 +78,12 @@ enum Token {
 }
 
 #[derive(Debug, PartialEq)]
-enum LexError {
+pub(crate) enum LexError {
     UnexpectedChar { ch: char, pos: usize },
     InvalidNumber { text: String, pos: usize },
 }
 
-fn tokenize(src: &str) -> Result<Vec<Token>, LexError> {
+pub(crate) fn tokenize(src: &str) -> Result<Vec<Token>, LexError> {
     let mut chars = src.char_indices().peekable();
     let mut tokens = Vec::new();
 
